@@ -173,7 +173,7 @@ if m=="2":
     all_frames = []
     episode_labels = []
     for ep_idx, (frames, result, ep_steps) in enumerate(all_episodes):
-        if ep_steps >= 300:  # skip failed episodes
+        if ep_steps >= 300:  
             print(f"Episode {ep_idx+1} FAILED - skipping visualization")
             continue
         for i, f in enumerate(frames):
