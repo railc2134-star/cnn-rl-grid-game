@@ -1,18 +1,32 @@
-# CNN+RL Grid Game
+# GridHunter-DQN
 
-A project that implements a grid game using a combination of Convolutional Neural Networks (CNN) and Reinforcement Learning (RL).
+A Deep Q-Learning (DQN) agent that learns to navigate a visual grid-world environment using raw pixel input and a Convolutional Neural Network.
 
-## What it is
-This project is a simple grid game where an agent has to reach a boss. The agent learns to play the game using RL and CNN.
+The agent learns to reach a target in a 10x10 grid while avoiding inefficient exploration using reinforcement learning.
 
-## What it does
-The project uses a CNN to process the game state and an RL algorithm to make decisions.
+---
 
-## Technologies used
-* Python
-* PyTorch
-* NumPy
-* Matplotlib
+## 🎮 Environment
 
-## How to run it
-To run the project, simply execute the `CNN+RL.py` file. You will be prompted to enter 1 to train the model or 2 to load a saved model and play the game.
+Custom grid-world environment:
+
+- Grid size: 10 × 10
+- Observation: RGB image (40 × 40 × 3)
+- Agent: Green square
+- Target: Red square
+
+### Actions
+- 0 → Up
+- 1 → Down
+- 2 → Right
+- 3 → Left
+
+### Rewards
+- +1 → Reach target
+- -0.01 → Every step (time penalty)
+
+---
+
+## 🧠 Model
+
+A Convolutional Neural Network (CNN) is used as the Q-function approximator:
